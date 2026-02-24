@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYLINE STUDIO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* PAGE CONTROL */
+.page{
+    display:none;
+}
+
+#homePage{
+    display:block;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    position:fixed;
+    width:100%;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.05);
+    z-index:1000;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    align-items:center;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    cursor:pointer;
+}
+
+.auth-btn{
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.login-btn{ background:#4facfe; }
+.signup-btn{ background:#00f2fe; color:white; }
+
+/* HOME PAGE */
+#homePage{
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    color:white;
+    min-height:100vh;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+.active{
+    opacity:1;
+}
+
+.hero-content{
+    position:relative;
+    z-index:10;
+}
+
+.hero h1{
+    font-size:200px;
+    background: linear-gradient(90deg,#4facfe,#00f2fe);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* SECTIONS */
+section{
+    padding:100px 50px;
+    text-align:center;
+}
+
+.service-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:50px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    width:280px;
+    border-radius:20px;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-15px);
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+footer{
+    background:black;
+    padding:60px 20px;
+    text-align:center;
+}
+
+/* FORM PAGES */
+.formPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.form-container{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:40px;
+    border-radius:20px;
+    width:400px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+.form-container h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+.form-container input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:25px;
+}
+
+.form-container button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:black;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.error{
+    color:yellow;
+    font-size:14px;
+}
+
+.back-btn{
+    margin-top:10px;
+    background:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="page">
+
+<nav>
+<h2>SKYLINE STUDIO</h2>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#services">Our Services</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#help">Help</a></li>
+<li><button class="auth-btn login-btn" onclick="showPage('loginPage')">Login</button></li>
+<li><button class="auth-btn signup-btn" onclick="showPage('signupPage')">Sign Up</button></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216');"></div>
+
+<div class="hero-content">
+<h1>Skyline</h1>
+</div>
+</div>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="service-container">
+<div class="card">
+<h3>Photography</h3>
+<p>Capturing moments with stunning visuals.</p>
+</div>
+<div class="card">
+<h3>Videography</h3>
+<p>Professional videos that tell your story.</p>
+</div>
+<div class="card">
+<h3>Editing & Retouch</h3>
+<p>Enhancing media to perfection.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Email: skyline.studio@example.com</p>
+<p>Phone: +250 789 654 321</p>
+</section>
+
+<section id="help">
+<h2>Help</h2>
+<p>Need assistance? Our support team is always ready to guide you.</p>
+</section>
+
+<footer>
+<h2>About Skyline Studio</h2>
+<p>We merge creativity and technology to craft visual experiences that inspire.</p>
+<p>© 2026 Skyline Studio</p>
+</footer>
+
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page formPage">
+<div class="form-container">
+<h2>Login</h2>
+<form id="loginForm">
+<input type="text" id="username" placeholder="Username" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Login</button>
+<p class="error" id="errorMsg"></p>
+</form>
+<button class="back-btn" onclick="showPage('homePage')">Back</button>
+</div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="signupPage" class="page formPage">
+<div class="form-container">
+<h2>Create Account</h2>
+<form id="signupForm">
+<input type="text" placeholder="First Name" required>
+<input type="text" placeholder="Last Name" required>
+<input type="tel" placeholder="Phone Number" required>
+<input type="text" placeholder="Username" required>
+<input type="password" placeholder="Password" required>
+<button type="submit">Sign Up</button>
+</form>
+<button class="back-btn" onclick="showPage('homePage')">Back</button>
+</div>
+</div>
+
+<script>
+
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(page=>{
+        page.style.display="none";
+    });
+    document.getElementById(pageId).style.display="block";
+}
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username === "friend@example.com" && password === "friend123"){
+        showPage("homePage");
+    } else {
+        document.getElementById("errorMsg").textContent = "Invalid login details!";
+    }
+});
+
+/* SIGNUP */
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    showPage("homePage");
+});
+
+/* SLIDER */
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+}, 3000);
+
+</script>
+
+</body>
+</html>
